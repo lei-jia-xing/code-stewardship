@@ -23,9 +23,10 @@ These are reminders for sound judgment, not dogma.
   state, or fighting types), investigate *why*—including build config, runtime,
   and upstream libraries—before inventing a workaround or low-level bypass.
 - **Weigh options across layers**: do not lock onto the first code-level fix.
-  Check whether the build system, toolchain, platform, or an upstream contract
-  owns the problem natively. One line in build config, simplifying a schema, or
-  reporting an upstream bug often beats clever application plumbing.
+  Check whether the build system, standard library, existing dependencies,
+  toolchain, platform, or an upstream contract owns the problem natively. One
+  line in build config, simplifying a schema, or reporting an upstream bug often
+  beats clever application plumbing.
 - **Think with the user on real decisions**: fix small, internal root-cause
   improvements directly when they are clearly better. When a clean solution
   widens scope, changes a public or persisted contract, challenges the initial
@@ -44,10 +45,13 @@ These are reminders for sound judgment, not dogma.
 - **Skip gratuitous ceremony**: do not invent normalize/encode/decode twin
   layers, unconsumed hash or digest checks, pass-through re-export facades, or
   defensive state machinery when canonical data can flow directly. Validate
-  strictly at real trust boundaries and keep internal paths direct.
+  strictly at real trust boundaries, and keep internal paths direct—skip
+  redundant `try`/`catch` clutter and defensive checks inside already-trusted
+  code.
 - **Work with existing code, without forcing it**: understand existing
   primitives before adding new ones; subtract, simplify, or converge rather
-  than piling on flags, fallbacks, or premature registries. Avoid both
+  than piling on flags, fallbacks, or premature registries. Clean up any dead
+  helpers, imports, or branches your own change renders obsolete, and avoid both
   copy-paste duplication and awkward unification (or file-split mixins that
   merely hide tight coupling).
 
