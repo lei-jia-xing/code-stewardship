@@ -3,9 +3,11 @@ name: code-stewardship
 description: >-
   Guides engineering taste, root-cause thinking, restraint, and thoughtful
   collaboration when working in a codebase: weighing solutions across layers,
-  avoiding ceremonial machinery, heuristics, magic strings, slow or log-scraping
-  tests, and bloated comments, and thinking through real decisions in plain
-  language with the user instead of blindly patching around deeper problems.
+  keeping a single source of truth with declarative rules and pure functional
+  flow, avoiding ceremonial machinery, heuristics, magic strings, slow or
+  log-scraping tests, and bloated comments, and thinking through real decisions
+  in plain language with the user instead of blindly patching around deeper
+  problems.
 ---
 
 # Code Stewardship
@@ -54,6 +56,21 @@ These are reminders for sound judgment, not dogma.
   helpers, imports, or branches your own change renders obsolete, and avoid both
   copy-paste duplication and awkward unification (or file-split mixins that
   merely hide tight coupling).
+
+## Prefer a Single Source of Truth, Declarative Rules, and Pure Flow
+
+- **Derive from one canonical source**: keep each rule, schema, default, and
+  core state in one authoritative place, and compute derived values, checks, or
+  views from it rather than maintaining parallel copies, redundant flags, or
+  synchronization glue—without forcing unrelated concepts into one abstraction.
+- **Express rules declaratively**: prefer data-driven tables, schemas, state
+  maps, and composable queries that declare *what* holds over sprawling
+  imperative `if`/`else` choreography and flag-driven mutation loops.
+- **Keep logic functional and effects at the edges**: write core logic as pure
+  transformations (`input -> output`) over immutable values rather than mutating
+  arguments, shared state, or relying on hidden call-order coupling. Stay
+  idiomatic—use simple local mutation when clearly cleaner instead of forcing
+  clever FP abstractions.
 
 ## Lean on the Compiler Over Heuristics and Magic Strings
 

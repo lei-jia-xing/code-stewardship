@@ -23,6 +23,9 @@ non-dogmatic set of reminders:
 - **Reject ceremony and bloat** — keep solutions proportional, drop gratuitous
   layers and flags, and work with existing code without forcing unrelated
   things together.
+- **Keep one source of truth, declarative and pure** — derive views and state
+  from one canonical definition, express rules as data rather than branching
+  choreography, and keep core logic functional with effects at the edges.
 - **Let the compiler carry the load** — prefer closed types, exhaustive
   matching, and real structure over heuristics, magic strings, or comment
   promises.
