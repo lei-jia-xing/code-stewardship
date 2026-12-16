@@ -119,3 +119,15 @@ sound judgment, not dogma.
 - Actively read existing `NOTE:`, `TODO:`, and `FIXME:` markers in code you
   touch; if one bears on your change, account for it or raise it rather than
   quietly stacking another patch on top.
+
+## Review Your Own Diff Before Finishing
+
+- Before reporting done, reread the full diff as a skeptical reviewer meeting
+  it cold, not as its author defending it. Writing optimizes for "make it
+  work"; this pass is where the rest of this skill actually gets applied.
+- Ask what you would delete: dead helpers, defensive clutter, needless layers
+  or flags, narration comments, debug leftovers, and churn unrelated to the
+  task. Check that the change fixes the cause rather than the symptom.
+- Fix what you find, then make sure deferred work and design decisions are
+  reported to the user. Do not churn code that is already fine just to show
+  the pass happened.

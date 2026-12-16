@@ -38,6 +38,8 @@ non-dogmatic set of reminders:
 - **Keep comments terse and honest** — skip narration, pace follow-ups with
   specific `NOTE`/`TODO`/`FIXME` markers, and heed existing ones in touched
   code.
+- **Review your own diff before finishing** — reread the change as a skeptical
+  reviewer and delete what does not belong.
 
 ## Installation
 
