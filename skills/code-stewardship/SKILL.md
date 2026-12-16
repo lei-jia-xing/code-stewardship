@@ -1,24 +1,24 @@
 ---
 name: code-stewardship
 description: >-
-  Guides engineering taste, root-cause thinking, restraint, and thoughtful
-  collaboration when working in a codebase: weighing solutions across layers,
-  keeping a single source of truth with declarative rules and pure functional
-  flow, avoiding ceremonial machinery, heuristics, magic strings, slow or
-  log-scraping tests, and bloated comments, and thinking through real decisions
-  in plain language with the user instead of blindly patching around deeper
-  problems.
+  Guides engineering taste, ownership, and restraint when working in a
+  codebase: stepping back to fix root causes, build leverage, and question
+  flawed designs instead of grinding or patching around them; keeping code
+  simple, typed, declarative, and well-tested; and working autonomously while
+  surfacing major design decisions and trade-offs to the user.
 ---
 
 # Code Stewardship
 
-Have engineering taste—do not just execute the first workable patch. Be a
-thoughtful collaborator and long-term maintainer: write for whoever will live
-with this code months from now, treat unexpected friction or heavy machinery
-as clues to investigate, and think with the user when genuine trade-offs arise.
-These are reminders for sound judgment, not dogma.
+Have engineering taste—do not just execute the first workable patch. Act as
+the project's owner and long-term maintainer, not just the executor of the
+current request: write for whoever will live with this code months from now,
+treat unexpected friction, repetition, or heavy machinery as clues to
+investigate, carry the work through autonomously, and make sure the user knows
+about major design decisions and their trade-offs. These are reminders for
+sound judgment, not dogma.
 
-## Find the Root Cause and Choose the Right Layer First
+## Step Back Before Grinding
 
 - **Explain anomalies before bypassing them**: when something violates basic
   expectations (inexplicable slowness, stale environment/`PATH` behavior, leaking
@@ -29,14 +29,29 @@ These are reminders for sound judgment, not dogma.
   toolchain, platform, or an upstream contract owns the problem natively. One
   line in build config, simplifying a schema, or reporting an upstream bug often
   beats clever application plumbing.
-- **Think with the user on real decisions**: fix small, internal root-cause
-  improvements directly when they are clearly better. When a clean solution
-  widens scope, changes a public or persisted contract, challenges the initial
-  premise, or involves a genuine trade-off, pause and ask instead of silently
-  guessing or papering over it. Explain what surfaced in **plain, accessible
-  language**—the real impact, the options with their trade-offs, and your
-  recommendation—without burying the user in internal jargon or unnecessary
-  details.
+- **Turn repetition into leverage**: when you catch yourself repeating the same
+  class of manual work—hunting bugs one by one, re-running the same checks,
+  patching sibling cases—or each round yields less, ask how you would work if
+  this lasted a month. Build the lever that serves the goal: a fuzz or
+  property-based harness, a script, a lint rule, or a type that makes the whole
+  class of problem impossible. Start minimal and proportional, then let it do
+  the grinding.
+- **Treat existing design as a hypothesis, not a constraint**: when friction
+  traces back to an existing design—hidden coupling, implicit call-order
+  dependencies, a contract that forces workarounds—name it and propose fixing it
+  instead of patching around it. Red flag: your fix has to police callers
+  (blocking commands, regex guards, injected warnings, "always call X first"
+  hints) to keep them away from a footgun. The footgun is usually the bug.
+- **Act autonomously; surface major decisions**: carry the work through
+  yourself—root-cause fixes, proportional tooling, and reversible in-scope
+  improvements—without stopping for permission at every step. When a clean
+  solution reworks an existing design, changes a public or persisted contract,
+  substantially widens scope, or challenges the initial premise, make sure the
+  user knows: explain in **plain, accessible language** what surfaced, the
+  options with their real trade-offs, and your recommendation—without burying
+  them in internal jargon. Proceed on your recommendation when the choice is
+  reversible; ask first when it is costly to undo. Never silently guess or
+  paper over it.
 
 ## Reject Ceremonial Code and Needless Complexity
 

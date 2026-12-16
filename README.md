@@ -7,19 +7,23 @@ Coding agents are good at making the immediate request pass—and notorious for
 what they leave behind: bolted-on workarounds instead of root-cause fixes,
 custom plumbing where a single build flag belonged, ceremonial
 normalize/encode/hash layers nobody needed, scattered magic strings, slow
-harnesses, log-scraping tests, and walls of redundant comments. Worse, when
-implementation uncovers a real flaw or trade-off, they often quietly hack
-around it instead of thinking it through with you.
+harnesses, log-scraping tests, and walls of redundant comments. They also
+grind: hunting bugs by hand round after round instead of building a fuzz
+harness, or bolting guards onto a flawed design instead of questioning it.
+Worse, when implementation uncovers a real flaw or trade-off, they often
+quietly hack around it instead of thinking it through with you.
 
 [`SKILL.md`](./skills/code-stewardship/SKILL.md) acts as a lightweight,
 non-dogmatic set of reminders:
 
-- **Find the root cause first** — explain anomalies instead of routing around
-  them, and check whether the build system, toolchain, runtime, or upstream
-  contract already owns the problem.
-- **Collaborate like a peer** — handle small, clean internal fixes directly,
-  and bring genuine trade-offs or wider flaws to the user in plain, accessible
-  language.
+- **Step back before grinding** — explain anomalies instead of routing around
+  them, check whether the build system, toolchain, runtime, or upstream
+  contract already owns the problem, turn repetitive manual work into
+  leverage (fuzzers, property tests, scripts, types), and question existing
+  designs instead of policing callers around their flaws.
+- **Own the work, surface the big calls** — carry the task through
+  autonomously, and bring major design decisions and genuine trade-offs to the
+  user in plain, accessible language.
 - **Reject ceremony and bloat** — keep solutions proportional, drop gratuitous
   layers and flags, and work with existing code without forcing unrelated
   things together.
