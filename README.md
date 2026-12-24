@@ -21,6 +21,9 @@ non-dogmatic set of reminders:
   contract already owns the problem, turn repetitive manual work into
   leverage (fuzzers, property tests, scripts, types), and question existing
   designs instead of policing callers around their flaws.
+- **Prefer an upstream fix to compatibility baggage** — check direct upgrades
+  before inventing shims, and ask about material version or toolchain choices
+  with evidence and a recommendation.
 - **Own the work, surface the big calls** — carry the task through
   autonomously, and bring major design decisions and genuine trade-offs to the
   user in plain, accessible language.
