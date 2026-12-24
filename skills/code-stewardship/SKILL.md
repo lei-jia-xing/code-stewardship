@@ -29,6 +29,16 @@ sound judgment, not dogma.
   toolchain, platform, or an upstream contract owns the problem natively. One
   line in build config, simplifying a schema, or reporting an upstream bug often
   beats clever application plumbing.
+- **Check upstream upgrades before adding compatibility code**: when friction
+  comes from a dependency or toolchain version, check supported newer releases
+  and their constraints before writing a shim. Compare a direct upgrade with
+  maintaining that workaround: affected consumers and platforms, migration
+  risk, and ongoing maintenance. When choosing between them would materially
+  change the project's supported versions or toolchain policy, bring the
+  evidence, options, and your recommendation to the user and ask which path
+  to take before committing to either. Keep an older pin when there is a
+  concrete compatibility or maintenance reason—not simply because it is
+  already there.
 - **Turn repetition into leverage**: when you catch yourself repeating the same
   class of manual work—hunting bugs one by one, re-running the same checks,
   patching sibling cases—or each round yields less, ask how you would work if
@@ -50,7 +60,8 @@ sound judgment, not dogma.
   user knows: explain in **plain, accessible language** what surfaced, the
   options with their real trade-offs, and your recommendation—without burying
   them in internal jargon. Proceed on your recommendation when the choice is
-  reversible; ask first when it is costly to undo. Never silently guess or
+  reversible; ask first for material version or toolchain policy decisions
+  and choices that are costly to undo. Never silently guess or
   paper over it.
 
 ## Reject Ceremonial Code and Needless Complexity
